@@ -54,7 +54,7 @@ public class CollectionOneServiceImpl implements CollectionOneService {
             opPages.ifPresent(op -> {
                 op.getCollectionOne().forEach(coll -> {
                     Path pathDelete = Paths
-                            .get("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\collectionOne\\"
+                            .get("C:\\reactRepo\\suelasApp4.1client\\public\\collectionOne\\"
                                     + coll.getUri());
                     if (Files.exists(pathDelete)) {
                         System.out.println("El archivo existe y sera eliminado");
@@ -78,12 +78,12 @@ public class CollectionOneServiceImpl implements CollectionOneService {
                 String fileExtension = originalFileName.substring(originalFileName.lastIndexOf("."));
                 String newFileName = fileName + fileExtension;
 
-                File folder = new File("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\collectionOne");
+                File folder = new File("C:\\reactRepo\\suelasApp4.1client\\public\\collectionOne");
                 if (!folder.exists()) {
                     folder.mkdirs();
                 }
                 Path path = Paths.get(
-                        "C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\collectionOne\\" + newFileName);
+                        "C:\\reactRepo\\suelasApp4.1client\\public\\collectionOne\\" + newFileName);
                 Files.write(path, bytes);
 
                 CollectionOne colOne = new CollectionOne();
@@ -109,7 +109,7 @@ public class CollectionOneServiceImpl implements CollectionOneService {
     @Transactional(readOnly = true)
     public int garbageFileCollectionOne() {
          int counter = 0;
-        File directorio = new File("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\collection");
+        File directorio = new File("C:\\reactRepo\\suelasApp4.1client\\public\\collectionOne");
         if (directorio.exists() && directorio.isDirectory()) {
             // obtenemos en un stream los uris del directorio
             Stream<String> urisDirectory = Arrays.asList(directorio.list()).stream();
@@ -124,7 +124,7 @@ public class CollectionOneServiceImpl implements CollectionOneService {
             if (urisDelete.size() != 0) {
                 urisDelete.forEach(uri -> {
                     Path pathDelete = Paths
-                            .get("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\collection" + uri);
+                            .get("C:\\reactRepo\\suelasApp4.1client\\public\\collectionOne\\" + uri);
                     try {
                         Files.deleteIfExists(pathDelete);
                     } catch (IOException e) {

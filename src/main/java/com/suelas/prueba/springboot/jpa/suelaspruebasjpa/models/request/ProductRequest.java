@@ -26,6 +26,8 @@ public class ProductRequest{
 
     private boolean rebaja;
 
+    private Long porciento;
+
     private boolean disponible;
 
     private String tipo;
@@ -48,7 +50,7 @@ public class ProductRequest{
     public ProductRequest() {
         
         this.files = new ArrayList<>();
-        
+        this.porciento = 0L;
         //this.cantidad = new ArrayList<>();
         this.precio = 0L;
     }
@@ -99,6 +101,13 @@ public class ProductRequest{
 
     public void setRebaja(boolean rebaja) {
         this.rebaja = rebaja;
+    }
+    public Long getPorciento() {
+        return porciento;
+    }
+
+    public void setPorciento(Long porciento) {
+        this.porciento = porciento;
     }
 
     public boolean isDisponible() {
@@ -173,10 +182,6 @@ public class ProductRequest{
         return Arrays.asList(cantidadDto);
     }*/
 
-    
-    
-    
-    
     public String[] getCantidad() {
         return cantidad;
     }
@@ -220,6 +225,5 @@ public class ProductRequest{
                 ", colores=" + color+
                 ", files=" + files + "}";
     }
-
 
 }

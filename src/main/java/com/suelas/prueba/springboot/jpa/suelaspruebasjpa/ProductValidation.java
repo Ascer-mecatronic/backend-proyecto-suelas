@@ -48,6 +48,10 @@ public class ProductValidation implements Validator {
         if (product.getPrecio() == null || product.getPrecio().equals(0L)) {
             errors.rejectValue("precio", "No puede ser nulo, ni cero");
         }
+
+         if (product.getPorciento() == null) {
+            errors.rejectValue("porciento", "No puede ser nulo");
+        }
             
         if (product.getTamanio() == null || product.getTipo().isBlank()) {
             errors.rejectValue("tamanio",  "No pude ser nulo");

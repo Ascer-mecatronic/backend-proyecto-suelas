@@ -183,12 +183,12 @@ public class PagesServiceImpl implements PagesService {
             String fileExtension = originalFileName.substring(originalFileName.lastIndexOf("."));
             String newFileName = fileName + fileExtension;
 
-            File folder = new File("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\imgpublicy");
+            File folder = new File("C:\\reactRepo\\suelasApp4.1client\\public\\imgpublicy");
             if (!folder.exists()) {
                 folder.mkdirs();
             }
             Path path = Paths
-                    .get("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\imgpublicy\\" + newFileName);
+                    .get("C:\\reactRepo\\suelasApp4.1client\\public\\imgpublicy\\" + newFileName);
             Files.write(path, bytes);
             return newFileName;
 
@@ -206,7 +206,7 @@ public class PagesServiceImpl implements PagesService {
     @Transactional(readOnly = true)
     private void garbageImgPublic() {
 
-        File directorio = new File("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\imgpublicy");
+        File directorio = new File("C:\\reactRepo\\suelasApp4.1client\\public\\imgpublicy");
         if (directorio.exists() && directorio.isDirectory()) {
             // obtenemos en un stream los uris del directorio
             Stream<String> urisDirectory = Arrays.asList(directorio.list()).stream();
@@ -225,7 +225,7 @@ public class PagesServiceImpl implements PagesService {
             if (urisDelete.size() != 0) {
                 urisDelete.forEach(uri -> {
                     Path pathDelete = Paths
-                            .get("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\imgpublicy\\" + uri);
+                            .get("C:\\reactRepo\\suelasApp4.1client\\public\\imgpublicy\\" + uri);
                     try {
                         Files.deleteIfExists(pathDelete);
                     } catch (IOException e) {

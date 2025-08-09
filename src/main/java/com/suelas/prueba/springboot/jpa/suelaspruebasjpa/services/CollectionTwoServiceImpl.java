@@ -51,7 +51,7 @@ public class CollectionTwoServiceImpl implements CollectionTwoService{
             opPages.ifPresent(op -> {
                 op.getCollectionTwo().forEach(coll -> {
                     Path pathDelete = Paths
-                            .get("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\collectionTwo\\"
+                            .get("C:\\reactRepo\\suelasApp4.1client\\public\\collectionTwo\\"
                             + coll.getUri());
                     if (Files.exists(pathDelete)) {
                         System.out.println("El archivo existe y sera eliminado");
@@ -75,12 +75,12 @@ public class CollectionTwoServiceImpl implements CollectionTwoService{
                 String fileExtension = originalFileName.substring(originalFileName.lastIndexOf("."));
                 String newFileName = fileName + fileExtension;
                 
-                File folder = new File("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\collectionTwo");
+                File folder = new File("C:\\reactRepo\\suelasApp4.1client\\public\\collectionTwo");
                 if (!folder.exists()) {
                     folder.mkdirs();
                 }
                 Path path = Paths.get(
-                    "C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\collectionTwo\\" + newFileName);
+                    "C:\\reactRepo\\suelasApp4.1client\\public\\collectionTwo\\" + newFileName);
                 Files.write(path, bytes);
                 
                 CollectionTwo colTwo = new CollectionTwo();
@@ -103,7 +103,7 @@ public class CollectionTwoServiceImpl implements CollectionTwoService{
     @Override
     public int garbageFileCollectionTwo() {
         int counter = 0;
-        File directorio = new File("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\collection");
+        File directorio = new File("C:\\reactRepo\\suelasApp4.1client\\public\\collectionTwo");
         if (directorio.exists() && directorio.isDirectory()) {
             // obtenemos en un stream los uris del directorio
             Stream<String> urisDirectory = Arrays.asList(directorio.list()).stream();
@@ -118,7 +118,7 @@ public class CollectionTwoServiceImpl implements CollectionTwoService{
             if (urisDelete.size() != 0) {
                 urisDelete.forEach(uri -> {
                     Path pathDelete = Paths
-                            .get("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\collection" + uri);
+                            .get("C:\\reactRepo\\suelasApp4.1client\\public\\collectionTwo\\" + uri);
                     try {
                         Files.deleteIfExists(pathDelete);
                     } catch (IOException e) {

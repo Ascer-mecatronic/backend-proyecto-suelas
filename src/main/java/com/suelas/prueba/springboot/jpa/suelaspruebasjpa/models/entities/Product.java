@@ -42,6 +42,8 @@ public class Product {
 
     private boolean rebaja;
 
+    private Long porciento;
+
     private boolean disponible;
 
 
@@ -93,11 +95,14 @@ public class Product {
         this.cantidad = new ArrayList<>();
     }
 
-    public Product(String name, Long precio, 
+    public Product(String name, Long precio, boolean rebaja, Long porciento, boolean disponible,
     Tipo tipo, Tamanio tamanio, Color color) {
         this();
         this.name = name;
         this.precio = precio;
+        this.rebaja = rebaja;
+        this.porciento = porciento;
+        this.disponible = disponible;
         this.tipo = tipo;
         this.tamanio = tamanio;
         this.color = color;
@@ -194,7 +199,13 @@ public class Product {
         this.cantidad = cantidad;
     }
     
-    
+    public Long getPorciento() {
+        return porciento;
+    }
+
+    public void setPorciento(Long porciento) {
+        this.porciento = porciento;
+    }
 
     @Override
     public int hashCode() {
@@ -204,6 +215,7 @@ public class Product {
         result = prime * result + ((name == null) ? 0 : name.hashCode());
         result = prime * result + ((precio == null) ? 0 : precio.hashCode());
         result = prime * result + (rebaja ? 1231 : 1237);
+        result = prime * result + ((porciento == null) ? 0 : porciento.hashCode());
         result = prime * result + (disponible ? 1231 : 1237);
         result = prime * result + ((tallas == null) ? 0 : tallas.hashCode());
         result = prime * result + ((tipo == null) ? 0 : tipo.hashCode());
@@ -239,6 +251,11 @@ public class Product {
         } else if (!precio.equals(other.precio))
             return false;
         if (rebaja != other.rebaja)
+            return false;
+        if (porciento == null) {
+            if (other.porciento != null)
+                return false;
+        } else if (!porciento.equals(other.porciento))
             return false;
         if (disponible != other.disponible)
             return false;
@@ -281,6 +298,7 @@ public class Product {
                ", name=" + name + 
                ", precio=" + precio + 
                ", rebaja=" + rebaja + 
+               ", porciento=" + porciento +
                ", disponible=" + disponible + 
                ", tallas=" + tallas + 
                ", tipo=" + tipo + 
@@ -293,5 +311,4 @@ public class Product {
                "}";
     }
 
-    
 }

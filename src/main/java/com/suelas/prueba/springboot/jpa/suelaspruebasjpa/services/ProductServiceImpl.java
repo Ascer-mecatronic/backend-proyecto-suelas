@@ -89,8 +89,8 @@ public class ProductServiceImpl implements ProductService {
         Product prodDB = new Product();
         prodDB.setName(product.getName());
         prodDB.setPrecio(product.getPrecio());
-        
         prodDB.setRebaja(product.isRebaja());
+        prodDB.setPorciento(product.getPorciento());
         prodDB.setDisponible(product.isDisponible());
 
         saveImg(product).forEach(f -> {
@@ -174,6 +174,7 @@ public class ProductServiceImpl implements ProductService {
             prodDB.setPrecio(product.getPrecio());
             
             prodDB.setRebaja(product.isRebaja());
+            prodDB.setPorciento(product.getPorciento());
             prodDB.setDisponible(product.isDisponible());
 
             /////////////////////////////////////
@@ -246,7 +247,7 @@ public class ProductServiceImpl implements ProductService {
     @Transactional(readOnly = true)
     public int garbageImages() {
         int counter = 0;
-        File directorio = new File("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\img");
+        File directorio = new File("C:\\reactRepo\\suelasApp4.1client\\public\\img");
         if (directorio.exists() && directorio.isDirectory()) {
             // obtenemos en un stream los uris del directorio
             Stream<String> urisDirectory = Arrays.asList(directorio.list()).stream();
@@ -261,7 +262,7 @@ public class ProductServiceImpl implements ProductService {
             if (urisDelete.size() != 0) {
                 urisDelete.forEach(uri -> {
                     Path pathDelete = Paths
-                            .get("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\img\\" + uri);
+                            .get("C:\\reactRepo\\suelasApp4.1client\\public\\img\\" + uri);
                     try {
                         Files.deleteIfExists(pathDelete);
                     } catch (IOException e) {
@@ -289,7 +290,7 @@ public class ProductServiceImpl implements ProductService {
 
                 prod.getImages().forEach(li -> {
                     Path pathDelete = Paths
-                            .get("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\img\\" + li.getUri());
+                            .get("C:\\reactRepo\\suelasApp4.1client\\public\\img\\" + li.getUri());
                     if (Files.exists(pathDelete)) {
                         System.out.println("EL ARCHIVO EXISTE*******************xxxxxxxxxxxxxxxx");
                         try {
@@ -314,13 +315,13 @@ public class ProductServiceImpl implements ProductService {
                 String fileExtension = originalFileName.substring(originalFileName.lastIndexOf("."));
                 String newFileName = fileName + fileExtension;
 
-                File folder = new File("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\img");
+                File folder = new File("C:\\reactRepo\\suelasApp4.1client\\public\\img");
                 if (!folder.exists()) {
                     folder.mkdirs();
                 }
 
                 Path path = Paths
-                        .get("C:\\Users\\Cesar\\Desktop\\React\\suelasApp4.1client\\public\\img\\" + newFileName);
+                        .get("C:\\reactRepo\\suelasApp4.1client\\public\\img\\" + newFileName);
                 Files.write(path, bytes);
 
                 Images img = new Images();

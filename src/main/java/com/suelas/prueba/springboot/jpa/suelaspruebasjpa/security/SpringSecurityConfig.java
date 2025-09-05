@@ -47,6 +47,7 @@ public class SpringSecurityConfig {
                 .requestMatchers(HttpMethod.POST,"/users/register").permitAll()
                 .requestMatchers(HttpMethod.GET,"/product").permitAll()
                 .requestMatchers("/product/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET,"/catalog").permitAll()
                 .requestMatchers(HttpMethod.PUT,"/catalog").permitAll()
                 .requestMatchers(HttpMethod.GET,"/listado").permitAll()
                 .requestMatchers("/colores/{name}").hasRole("ADMIN")

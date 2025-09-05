@@ -9,7 +9,7 @@ import org.springframework.data.repository.CrudRepository;
 
 import com.suelas.prueba.springboot.jpa.suelaspruebasjpa.models.entities.Product;
 
-public interface ProductRespository extends CrudRepository<Product, Long>{
+public interface ProductRespository extends CrudRepository<Product, Long> {
 
     @Query("select p from Product p left join fetch p.tallas where p.name=?1")
     Optional<Product> findOneWithTallas(String name);
@@ -18,5 +18,8 @@ public interface ProductRespository extends CrudRepository<Product, Long>{
 
     @Query("select p from Product p where p.id in ?1")
     public List<Product> findProductsByIds(List<Long> list);
+
+    @Query("select p from Product p where p.rebaja = true")
+    List<Product> findByRebajaTrue();
 
 }
